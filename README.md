@@ -2,7 +2,7 @@
 
 A model that reads Swedish text and returns a score from 0 to 1, lower when the text has grammatical errors.
 
-- **Model:** [`Alexmannertorn/swedish-grammaticality-modernbert`](https://huggingface.co/Alexmannertorn/swedish-grammaticality-modernbert): [AI-Sweden-Models/ModernBERT-base](https://huggingface.co/AI-Sweden-Models/ModernBERT-base) (about 150M parameters) fine-tuned with a single-logit head.
+- **Model:** [`Alexmannertorn/swedish-grammaticality-modernbert`](https://huggingface.co/Alexmannertorn/swedish-grammaticality-modernbert): [AI-Sweden-Models/ModernBERT-base](https://huggingface.co/AI-Sweden-Models/ModernBERT-base) (149.6M parameters) fine-tuned with a single-logit head.
 - **Data:** [`Alexmannertorn/swedish-grammaticality-data`](https://huggingface.co/datasets/Alexmannertorn/swedish-grammaticality-data): real learner errors from DaLAJ-GED plus Swedish Wikipedia sentences with rule-based errors.
 - **Paper:** [`paper/paper.pdf`](paper/paper.pdf)
 
@@ -47,7 +47,9 @@ On the 120-example starter test set (`data/test.jsonl`), which was never used fo
 | Model | Spearman | ROC-AUC | Samples/min | Hardware |
 |---|---|---|---|---|
 | Starter baseline (ModernBERT-large embeddings + SVR) | 0.528 | 0.783 | 714 | laptop CPU |
-| This model | RESULT | RESULT | RESULT | Colab T4 GPU |
+| This model (ModernBERT-base, fine-tuned) | **0.791** | **0.939** | 880 | Colab T4 GPU |
+
+On the validation set (DaLAJ-GED dev + held-out Wikipedia, 8.1k rows), Spearman is 0.784 and ROC-AUC 0.932. Training took 13.4 minutes on a T4. Most of the 8.2 s test run is model loading, so throughput grows on larger inputs.
 
 ## Files
 
