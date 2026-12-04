@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+model/
+data/built/
+scores.jsonl
+.venv/
+venv/
