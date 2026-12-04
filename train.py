@@ -51,6 +51,15 @@ def evaluate(rows, tok, model, batch_size=128) -> dict:
             "roc_auc": round(float(roc_auc_score([r["label"] == "good" for r in rows], pred)), 4)}
 
 
+def print_worst(rows, tok, model, n=10):
+    """Show the toy test examples the model misjudges most, for error analysis."""
+    pred = score_texts([r["text"] for r in rows], tok, model)
+    worst = sorted(zip(rows, pred), key=lambda x: -abs(x[0]["score"] - x[1]))[:n]
+    print("\nLargest errors on the toy test set (true -> predicted):")
+    for r, p in worst:
+        print(f"  {r['score']:.2f} -> {p:.2f}  {r['text'][:150]}")
+
+
 def toy_test_set():
     labels = {r["id"]: r for r in read_jsonl("data/test_labels.jsonl")}
     return [{**r, **labels[r["id"]]} for r in read_jsonl("data/test.jsonl")]
@@ -129,6 +138,7 @@ def main():
                "parameters_millions": round(sum(p.numel() for p in model.parameters()) / 1e6, 1),
                "gpu": torch.cuda.get_device_name() if use_amp else "cpu"}
     print(json.dumps(results, indent=2))
+    print_worst(test_rows, tok, model)
     model.save_pretrained(args.output)
     tok.save_pretrained(args.output)
     json.dump({**results, **vars(args)}, open(f"{args.output}/training_results.json", "w"), indent=2)
